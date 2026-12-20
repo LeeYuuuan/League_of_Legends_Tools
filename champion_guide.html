@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peekly · Champions</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f4f6fa;color:#172d39;font:15px/1.55 system-ui;max-width:1150px;padding:24px}
+header,button,h2,article{display:flex;gap:14px;align-items:center}header{justify-content:space-between;margin-bottom:20px}
+h1,h2,p{margin:0}small,span{color:#607587}main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px}
+aside,section{background:white;border:1px solid #e0e7eb;border-radius:22px;padding:18px}
+aside{position:sticky;top:12px;max-height:92vh;display:flex;flex-direction:column}#list{overflow:auto}
+input,select,button{width:100%;border:0;background:#f2f5f7;padding:11px;border-radius:12px;font:inherit;color:inherit;margin-bottom:8px}
+button{background:white;text-align:left;line-height:1.3;cursor:pointer;margin:0}button:hover,.selected{background:#def4ed}
+img{border-radius:12px}button img{width:38px}article{padding:20px 0;border-top:1px solid #e5ebef;align-items:start}
+article div{min-width:0;flex:1}b{font-size:17px}p{margin:7px 0}summary{cursor:pointer;color:#137562}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f4f6fa;padding:14px}
+#count{margin:0 10px 10px}#meta{margin:9px 0 22px}h1{font-size:24px}
+@media(max-width:730px){main{display:block}aside{position:static;height:270px;margin-bottom:14px}body{padding:12px}}
+</style>
+<header><h1>Peekly &nbsp; / &nbsp; Champions</h1><span>Riot Data Dragon · __PATCH__</span></header>
+<main><aside><input id="query" placeholder="Name, alias or ID" type="search"><select id="mode"><option value="standard">Standard</option><option value="classic">Classic</option></select><small id="count"></small><div id="list"></div></aside><section id="detail"></section></main>
+<script>
+const items=__DATA__;
+const $=id=>document.getElementById(id);
+const add=(parent,tag,text)=>{const el=document.createElement(tag); if(text!=null) el.textContent=text;parent.append(el);return el};
+const clean=s=>s.replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'');
+function show(c,button){
+ document.querySelector('.selected')?.classList.remove('selected');
+ button.classList.add('selected');
+ const d=$('detail'); d.replaceChildren();
+ const h=add(d,'h2');add(h,'img').src=c.base+'portrait.png';
+ add(h,'div',c.en+'  ·  '+c.zh+'  '+c.title);
+ add(d,'p','ID '+c.id+'   /   '+c.slug+'   /   '+c.tags.join(' · ')).id='meta';
+ for(const s of c.skills){
+  const row=add(d,'article');add(row,'img').src=c.base+s.slot+'.png';
+  const body=add(row,'div');add(body,'b',s.slot+'   ·   '+s.zh.name+'  /  '+s.en.name);
+  add(body,'p',clean(s.zh.description));add(body,'span',clean(s.en.description));
+  if(s.slot!=='P')add(body,'p','CD (s)  '+s.en.cooldownBurn+'    ·    Cost  '+s.en.costBurn+'    ·    Range  '+s.en.rangeBurn);
+  const more=add(body,'details');add(more,'summary','Raw fields · EN + ZH');add(more,'pre',JSON.stringify(s,null,2));
+ }
+}
+function filter(){
+ const q=$('query').value.toLowerCase().trim();
+ const hits=items.filter(c=>c.mode===$('mode').value&&([c.slug,c.en,c.zh,c.title].some(x=>x.toLowerCase().includes(q))||String(c.id)===q));
+ $('list').replaceChildren();$('detail').replaceChildren();$('count').textContent=hits.length+' champions';
+ for(const c of hits){
+  const b=add($('list'),'button');add(b,'img').src=c.base+'portrait.png';const t=add(b,'div',c.en);add(t,'br');add(t,'small',c.zh+' · '+c.id);b.onclick=()=>show(c,b);
+ }
+ const i=hits.findIndex(c=>c.id===64);$('list').children[Math.max(0,i)]?.click();
+}
+$('query').oninput=filter;$('mode').onchange=filter;filter();
+</script></html>

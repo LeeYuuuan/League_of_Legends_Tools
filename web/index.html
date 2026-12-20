@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peekly · Roster</title>
+<link rel="icon" href="/scout.svg">
+<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="brand" title="Just checking the brush."><img src="/scout.svg" width="47" height="46" alt="">Peekly</div>
+<span id="status" role="status">Local session</span><a class="guide" href="/champions"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Champions</a><button class="primary" id="sync"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>Sync account</button></header>
+<main>
+<aside><div class="line"><h2>Players <small id="count"></small></h2><button id="add" aria-label="Add player" title="Add player">+</button></div>
+<div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" aria-label="Search players or accounts" placeholder="Find player or Riot ID"></div>
+<div id="players"></div>
+<footer>SQLite · Saved on this device</footer></aside>
+<section>
+<div class="panel">
+<div class="cover">
+<svg viewBox="0 0 900 170" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+<defs>
+<linearGradient id="sky" x2=".9" y2=".45"><stop stop-color="#78afe9"/><stop offset=".7" stop-color="#b7e1f1"/><stop offset="1" stop-color="#fce4bd"/></linearGradient>
+<linearGradient id="ridge"><stop stop-color="#305697"/><stop offset="1" stop-color="#5899ac"/></linearGradient>
+<path id="tree" d="M0 0l-4 14 2-1-5 11 3-1-5 11h18l-5-11 3 1-5-11 2 1z"/>
+</defs>
+<rect width="900" height="170" fill="url(#sky)"/><circle cx="678" cy="61" r="35" fill="#fff8de"/>
+<path fill="#94b9d6" d="M0 62 100 90 195 61 231 85 337 34 405 78 436 64 497 90 555 61 671 115 796 39 900 84V170H0Z"/>
+<path fill="#e5f5fa" d="m282 60 55-26 46 30-40-15-5 8-15-7zm466 8 48-29 41 18-38-7-10 8-4-5z"/>
+<path fill="#719ec6" d="M0 35 109 77 169 74 303 120 427 78 512 115 579 98 642 107 775 77 900 48V170H0Z"/>
+<path fill="url(#ridge)" d="M0 59Q170 80 253 125T503 132Q642 109 710 116T900 70V170H0Z"/>
+<path fill="#244977" d="M0 85Q155 129 219 130L420 170H0ZM509 170Q650 148 735 142T900 97V170Z"/>
+<g id="forest" fill="#244977"></g>
+<path stroke="#466888" fill="none" stroke-width="1.6" d="M520 35q6 0 9 5 3-5 10-6m12 17q4 0 7 4 3-4 7-4"/>
+</svg></div>
+<div id="profile"></div></div>
+<div id="details" hidden>
+<div class="line heading"><h2>Linked accounts</h2><button id="manage">Manage links</button></div>
+<div id="accounts"></div>
+<div class="panel career"><svg viewBox="0 0 24 24"><path d="M4 20V12m7 8V4m7 16V8"/></svg><div><b>Career overview</b><p>No matches imported yet.</p></div></div>
+</div>
+</section>
+</main>
+<dialog id="modal"><form id="form">
+<div class="line"><h2 id="caption"></h2><button type="button" id="close" aria-label="Close">×</button></div>
+<div id="fields"><label>Nickname<input name="name" maxlength="80" autofocus></label>
+<label>Gender · optional<input name="gender" maxlength="80"></label>
+<label>Discord ID · optional<input name="discord_id" inputmode="numeric" pattern="[0-9]*" maxlength="80"></label>
+<button class="primary">Save player</button></div>
+<div id="links"></div><p id="error" role="alert"></p>
+</form></dialog>
+</body></html>

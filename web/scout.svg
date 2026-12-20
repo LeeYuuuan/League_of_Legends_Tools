@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 96">
+<title>Peekly</title>
+<path d="M10 70Q0 45 21 26Q45 7 76 22Q99 34 91 68Z" fill="#fce6ae"/>
+<g stroke="#163c36" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#ee9853" d="M20 65Q10 50 15 35L16 12Q34 15 39 26Q51 22 62 26Q72 13 85 11L84 38Q91 58 73 71Z"/>
+<path fill="#ffeaca" stroke="none" d="M19 48Q43 41 51 61Q62 44 81 49L68 75H30Z"/>
+<path d="m48 61 4 3 4-3Z" fill="#163c36"/>
+<g fill="#fffdf4">
+<ellipse cx="37" cy="45" rx="15" ry="17"/>
+<ellipse cx="66" cy="43" rx="14" ry="16"/>
+</g>
+<g stroke="none" fill="#143831">
+<ellipse cx="43" cy="44" rx="7" ry="10"/><ellipse cx="72" cy="42" rx="7" ry="10"/>
+<circle cx="45" cy="40" r="2.5" fill="#fff"/><circle cx="74" cy="38" r="2.5" fill="#fff"/>
+</g>
+<path d="M4 53Q21 55 32 74L29 63Q47 65 53 80Q59 66 74 62L72 72Q83 58 96 58Q89 90 51 90Q12 90 4 53Z" fill="#4cb883"/>
+<path d="M38 87Q36 77 17 75M57 89Q63 79 80 76" fill="none" stroke-width="3"/>
+</g>
+<path fill="#f7b536" d="M6 19Q7 10 0 9Q7 9 7 0Q8 8 14 9Q8 10 6 19M93 35Q93 26 87 26Q93 25 93 18Q94 25 100 26Q94 27 93 35"/>
+</svg>
